@@ -5,6 +5,12 @@ Inspired by TB's Improved Water (TheBlenderAnimator).
 
 This repository is the working backup of the mod: the plugins, textures, meshes, sounds and shader overrides, plus the SKSE plugins and helper scripts used while tuning it. The installer (FOMOD) is in the release zip.
 
+## Version 1.5.2
+
+- **Ocean glare**: `DefaultWater` (the open ocean and harbours) had `WaterReflectionMagnitude` 0.25, which kept the reflection almost undistorted by the waves and made the sea read as a mirror, especially with Physical Sky. It is now 0.6. Lakes, rivers and every other water type are unchanged.
+- **Installer**: a last page before Finish tells you to place CS Water Mod.esp at the end of your load order, so it wins every water record (a later road or landscape mod that overrides a cell's water type brings back mismatched water tiles).
+- Nothing else changed.
+
 ## Version 1.5.1
 
 - **Community Shaders 2.0.0**: the installer option is now for the 2.0.0 release (it was made for a 2.0 development snapshot). 2.0.0 changed `WaterEffects::ComputeCaustics` to take the pixel position as a third argument, which `Lighting.hlsl` and `RunGrass.hlsl` now pass, so the old `Shaders-CS2/WaterEffects/WaterCaustics.hlsli` no longer compiled. It is rebuilt from the 2.0.0 file with the same tuning (caustics x4 to x6). `WaterParallax.hlsli` already matched 2.0.0 and is unchanged.

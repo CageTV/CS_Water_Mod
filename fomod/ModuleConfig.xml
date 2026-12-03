@@ -147,5 +147,23 @@ Pick this only if you use BS Bruma.</description>
         </group>
       </optionalFileGroups>
     </installStep>
+
+    <installStep name="Load Order">
+      <optionalFileGroups order="Explicit">
+        <group name="Before you click Finish" type="SelectAll">
+          <plugins order="Explicit">
+            <plugin name="Place CS Water Mod at the end of your load order">
+              <description>For best performance and the intended look, place CS Water Mod.esp at the END of your plugin load order (after road, landscape and other water-touching mods such as Northern Vanaheimr Roads), so that it wins every water record. Anything that loads after it can put its own water type back on a cell and cause visible mismatched water tiles.
+
+In Mod Organizer 2, also keep CS Water Mod below Community Shaders (or your renderer) in the left pane, so its shader tuning applies. Nothing needs to be selected on this page.</description>
+              <image path="fomod\images\water_4.png" />
+              <typeDescriptor>
+                <type name="Required" />
+              </typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
   </installSteps>
 </config>

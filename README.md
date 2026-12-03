@@ -5,6 +5,12 @@ Inspired by TB's Improved Water (TheBlenderAnimator).
 
 This repository is the working backup of the mod: the plugins, textures, meshes, sounds and shader overrides, plus the SKSE plugins and helper scripts used while tuning it. The installer (FOMOD) is in the release zip.
 
+## Version 1.5.3
+
+- **Blue water strip at the Solitude harbour mouth**: the water type `DefaultWaterFlowBlend` (used by the blend cells between the harbour and the open ocean, cells -14,26 to -7,26) carried the blue river colours, so the strip stood out against the teal water on both sides. It is now a true blend of the open ocean (`DefaultWater`) and the river (`RiverWaterFlow`): same shallow and deep colours as both, with reflection, fog, wave and flow values halfway between them. The same water type is used by cells 23,-15, 25,-12 and 40,14 to 42,14, which now match their surroundings too.
+- **River mouth at cell 39,14** (`CSWRiverMouthBlend`): graded between the river and the new blend (reflection magnitude 0.3375, same noise texture as its neighbours, river wind direction and flow velocity), so the step in reflection sharpness at the cell edges is smaller.
+- Nothing else changed.
+
 ## Version 1.5.2
 
 - **Ocean glare**: `DefaultWater` (the open ocean and harbours) had `WaterReflectionMagnitude` 0.25, which kept the reflection almost undistorted by the waves and made the sea read as a mirror, especially with Physical Sky. It is now 0.6. Lakes, rivers and every other water type are unchanged.
